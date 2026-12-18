@@ -243,16 +243,15 @@ Update the placeholders below with your own details before publishing:
 
 ```text
 python-cli-task-manager/
+│
+├── assets/
+│   ├── success.svg
+│   └── header.svg
+│
 ├── task_manager.py
 ├── task_summary_analyzer.py
 └── README.md
 ```
 
-## Submission Checklist
 
-- [ ] Both Python files are uploaded separately.
-- [ ] README.md is included and updated with your details.
-- [ ] Repository name is `python-cli-task-manager`.
-- [ ] Repository visibility is Public.
-- [ ] Both programs have been run locally.
-- [ ] Public GitHub repository URL and all three files are submitted on the LMS.
+
