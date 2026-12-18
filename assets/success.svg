@@ -1,0 +1,21 @@
+
+<svg width="300" height="100" viewBox="0 0 300 100"
+xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="290" height="90" rx="18"
+fill="#10251D" stroke="#22C55E" stroke-width="2"/>
+<circle cx="52" cy="50" r="24" fill="#22C55E">
+  <animate attributeName="r" values="20;25;20"
+  dur="2s" repeatCount="indefinite"/>
+</circle>
+<path d="M40 50 L49 59 L66 40" fill="none"
+stroke="white" stroke-width="4"
+stroke-linecap="round" stroke-linejoin="round"
+stroke-dasharray="40" stroke-dashoffset="40">
+  <animate attributeName="stroke-dashoffset"
+  from="40" to="0" dur="1s" repeatCount="indefinite"/>
+</path>
+<text x="90" y="45" fill="#4ADE80"
+font-size="17" font-weight="bold">TASK COMPLETED</text>
+<text x="90" y="66" fill="#D1FAE5"
+font-size="12">Great job! Keep going.</text>
+</svg>
