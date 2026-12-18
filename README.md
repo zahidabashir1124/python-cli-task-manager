@@ -8,8 +8,7 @@
 A simple and powerful command-line application
 to organize, manage, and track your daily tasks.
 </p>
-[Click here to preview the Task Manager](https://zahidabashir1124.github.io/python-cli-task-manager/)
-# Python CLI Task Manager
+
 
 <img src="assets/success.svg" width="300" alt="Task Completed"/>
 
