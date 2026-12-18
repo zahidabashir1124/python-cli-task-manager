@@ -239,6 +239,7 @@ Update the placeholders below with your own details before publishing:
 - **GitHub Username:** `zahidabashir1124!`
 - **GitHub Repository URL:** `https://github.com/zahidabashir1124/python-cli-task-manager`
 - **Email Address:** `zahidabashir1124@gmail.com`
+- [![🌐 Live Preview](https://img.shields.io/badge/🌐_Live_Preview-FF8C32?style=for-the-badge)](https://zahidabashir1124.github.io/python-cli-task-manager/)
 
 ## Project Structure
 
