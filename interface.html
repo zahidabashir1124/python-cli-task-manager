@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow - Task Manager</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: #fff;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #29354a;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+header span {
+    color: #a78bfa;
+}
+
+.hero {
+    padding: 55px 0 30px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #9aabc4;
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.card, .panel {
+    background: #17243b;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #29354a;
+}
+
+.card p {
+    color: #9aabc4;
+}
+
+.card h2 {
+    margin-top: 15px;
+    font-size: 30px;
+    color: #38bdf8;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+h3 {
+    margin-bottom: 20px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid #34445f;
+    background: #0b1120;
+    color: white;
+    min-width: 0;
+}
+
+form input {
+    flex: 1;
+}
+
+button {
+    padding: 12px 17px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #a78bfa;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.filters button {
+    background: #263751;
+    color: white;
+}
+
+.filters button.active {
+    background: #38bdf8;
+    color: #07111f;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #0b1120;
+    border-radius: 9px;
+    margin-bottom: 10px;
+}
+
+.task input {
+    accent-color: #38bdf8;
+}
+
+.task-name {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task.done .task-name {
+    text-decoration: line-through;
+    color: #8393ad;
+}
+
+.delete {
+    background: #fb7185;
+    padding: 8px 12px;
+}
+
+.progress {
+    background: #34445f;
+    height: 10px;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    height: 100%;
+    width: 0%;
+    transition: width .3s;
+}
+
+.tip {
+    margin-top: 25px;
+    padding: 15px;
+    background: #25304b;
+    border-radius: 10px;
+    color: #b8c9e4;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #9aabc4;
+}
+
+@media(max-width: 750px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    form {
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width: 450px) {
+    body {
+        padding: 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">Task<span>Flow</span></div>
+    <p>Python Task Manager</p>
+</header>
+
+<section class="hero">
+    <h1>Manage Your Tasks <span>Smartly!</span></h1>
+    <p>Organize your daily activities, track your progress
+       and complete your work efficiently.</p>
+</section>
+
+<section class="stats">
+    <div class="card">
+        <p>Total Tasks</p>
+        <h2 id="total">0</h2>
+    </div>
+    <div class="card">
+        <p>Completed</p>
+        <h2 id="completed">0</h2>
+    </div>
+    <div class="card">
+        <p>Pending</p>
+        <h2 id="pending">0</h2>
+    </div>
+    <div class="card">
+        <p>Progress</p>
+        <h2 id="percentage">0%</h2>
+    </div>
+</section>
+
+<section class="layout">
+
+<div class="panel">
+    <h3>My Tasks</h3>
+
+    <form id="taskForm">
+        <input id="taskInput"
+               type="text"
+               placeholder="Enter a new task..."
+               required>
+
+        <button type="submit">+ Add</button>
+    </form>
+
+    <div class="filters">
+        <button type="button" class="active"
+                data-filter="all">All</button>
+        <button type="button"
+                data-filter="pending">Pending</button>
+        <button type="button"
+                data-filter="done">Completed</button>
+    </div>
+
+    <div id="taskList"></div>
+</div>
+
+<div class="panel">
+    <h3>Progress Overview</h3>
+
+    <p>Task Completion Rate</p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <h2 id="progressText">0%</h2>
+
+    <div class="tip">
+        <strong>Productivity Tip!</strong>
+        <p>Break your work into smaller tasks.
+           Stay consistent and complete one task at a time.</p>
+    </div>
+</div>
+
+</section>
+
+<footer>
+    Python CLI Task Manager | Project Assignment
+</footer>
+
+</div>
+
+<script>
+let tasks = [];
+let filter = "all";
+let nextId = 1;
+
+const form = document.getElementById("taskForm");
+const input = document.getElementById("taskInput");
+const list = document.getElementById("taskList");
+
+function renderTasks() {
+    const total = tasks.length;
+    const completed = tasks.filter(t => t.done).length;
+    const pending = total - completed;
+    const percentage = total
+        ? Math.round(completed / total * 100)
+        : 0;
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("completed").textContent = completed;
+    document.getElementById("pending").textContent = pending;
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("progressText").textContent =
+        percentage + "%";
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    list.innerHTML = "";
+
+    const visible = tasks.filter(task =>
+        filter === "all" ||
+        (filter === "done" && task.done) ||
+        (filter === "pending" && !task.done)
+    );
+
+    if (visible.length === 0) {
+        list.textContent = "No tasks found. Add a new task!";
+        return;
+    }
+
+    visible.forEach(task => {
+        const row = document.createElement("div");
+        row.className = "task" + (task.done ? " done" : "");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.done;
+
+        checkbox.addEventListener("change", () => {
+            task.done = checkbox.checked;
+            renderTasks();
+        });
+
+        const name = document.createElement("span");
+        name.className = "task-name";
+        name.textContent = task.title;
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "Delete";
+
+        remove.addEventListener("click", () => {
+            tasks = tasks.filter(t => t.id !== task.id);
+            renderTasks();
+        });
+
+        row.append(checkbox, name, remove);
+        list.appendChild(row);
+    });
+}
+
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const title = input.value.trim();
+
+    if (!title) return;
+
+    tasks.push({
+        id: nextId++,
+        title: title,
+        done: false
+    });
+
+    input.value = "";
+    renderTasks();
+});
+
+document.querySelectorAll(".filters button")
+.forEach(button => {
+    button.addEventListener("click", () => {
+        filter = button.dataset.filter;
+
+        document.querySelectorAll(".filters button")
+        .forEach(b => b.classList.remove("active"));
+
+        button.classList.add("active");
+        renderTasks();
+    });
+});
+
+renderTasks();
+</script>
+
+</body>
+</html>
