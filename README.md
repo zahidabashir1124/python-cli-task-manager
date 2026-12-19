@@ -18,9 +18,12 @@ to organize, manage, and track your daily tasks.
 
 
 
+
 ## 🌐 Live Website Preview
 
-[Click Here to View Live Project](https://zahidabashir1124.github.io/cli-task-manager/interface.html)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://zahidabashir1124.github.io/python-cli-task-manager/interface.html)
+
+[Click Here to View My Project](https://zahidabashir1124.github.io/python-cli-task-manager/interface.html)
 
 # Python CLI Task Manager
 
