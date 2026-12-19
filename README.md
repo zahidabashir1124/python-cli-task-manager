@@ -1,4 +1,6 @@
+
 <div align="center">
+  
 
 <img src="assets/header.svg" width="100%" alt="Task Manager Header"/>
 
@@ -13,6 +15,13 @@ to organize, manage, and track your daily tasks.
 <img src="assets/success.svg" width="300" alt="Task Completed"/>
 
 </div>
+
+## 🌐 Live Website Preview
+
+[Click Here to View Live Project](https://zahidabashir1124.github.io/cli-task-manager/)
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://zahidabashir1124.github.io/cli-task-manager/)
+
 # Python CLI Task Manager
 
 A beginner-friendly Python command-line project containing two separate programs. The first program lets a user manage a to-do list during one session, while the second collects task records and produces a summary report. Tasks are stored in memory; they are not saved after Program 1 exits.
